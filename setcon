@@ -1,0 +1,20 @@
+#!/bin/bash
+BASEDIR="$HOME/.kube"
+SRCFILE="$HOME/.kconfig"
+
+echo "Select a context"
+for i in `ls $BASEDIR/*yaml` ; do
+    j=`basename -s .yaml $i`
+    echo $j
+done
+
+read -p "Please enter the context to use: " ctxt
+if [ -f $BASEDIR/${ctxt}.yaml ]; then
+    echo "using ${ctxt}"
+    echo export KUBECONFIG="$BASEDIR/${ctxt}.yaml" > $SRCFILE
+    echo export KUBEFILE="${ctxt}" >> $SRCFILE
+    . $SRCFILE
+    echo "set config to $KUBECONFIG"
+else
+    echo "$BASEDIR/${ctxt}.yaml does not exist"
+fi

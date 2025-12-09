@@ -1,0 +1,11 @@
+# Other alies
+alias k="/usr/bin/kubectl"
+alias kg="/usr/bin/kubectl get"
+alias kd="/usr/bin/kubectl delete"
+alias ka="/usr/bin/kubectl apply"
+alias kc="/usr/bin/kubectl config"
+alias con="/usr/bin/kubectl config current-context"
+. /home/jbourne/.kconfig
+
+export PS1="[\u@\h \$KUBEFILE \w]\$ "
+export PS2="\$ "
